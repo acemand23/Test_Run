@@ -132,6 +132,8 @@ html[data-style] .court__label{color:var(--ink);text-shadow:none}
 html[data-style] .court__tag{color:var(--c-deep)}
 html[data-style] :is(.court__desc,.prose>p,.prose li,.tier li){color:var(--muted)}
 html[data-style] :is(.btn-accent,.court__cta){color:var(--t-on-c)}
+/* banner buttons are white, so they need dark text (was white-on-white) */
+html:is([data-style="a"],[data-style="b"],[data-style="c"]) .cta .btn-accent{background:#fff;color:var(--c-deep)}
 
 html[data-style] .phero::before{background:linear-gradient(180deg,var(--t-hero-a),var(--t-hero-b)),
   linear-gradient(115deg,color-mix(in srgb,var(--c) 55%,transparent) 0%,transparent 58%)}
