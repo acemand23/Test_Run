@@ -36,7 +36,29 @@
     </div>
   </div></div>
   <a class="ticker__cta" href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener">Book a Court</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
 </div>
+
+<nav class="menu" id="site-menu" aria-label="Site menu" hidden>
+  <a href="index.html">Home</a>
+  <a href="play.html">Play</a>
+  <a href="train.html">Train</a>
+  <a href="juniors.html">ATX Juniors</a>
+  <a href="leagues.html">Leagues</a>
+  <a href="events.html" aria-current="page">Host Events</a>
+  <a class="menu__cta" href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener">Book a Court</a>
+</nav>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('site-menu');
+  if(!b||!m)return;
+  function set(open){m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false')}
+  b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+  document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+})();
+</script>
 
 <main>
   <header class="phero" style="background-image:url(images/site/league-group.jpg)">
@@ -109,7 +131,7 @@
 <footer class="venue">
   <span class="venue__pitch"><b>8 lit pro courts</b> · white sand · full bar · leagues &amp; tournaments</span>
   <span class="venue__meta">
-    <span>Open daily 8a–12a</span><span class="dot">·</span>
+    <span>Open daily 7a–11p</span><span class="dot">·</span>
     <a href="tel:+15128789459">(512) 878-9459</a><span class="dot">·</span>
     <a href="https://maps.google.com/?q=11000+Middle+Fiskville+Road+Bldg+E+Austin+TX+78753" target="_blank" rel="noopener">11000 Middle Fiskville Rd, Austin</a><span class="dot">·</span>
     <span class="venue__social">

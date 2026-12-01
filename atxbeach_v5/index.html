@@ -299,6 +299,24 @@
     .ticker__track{animation:none}
     .court{transition:none}
   }
+/* ---------- Burger menu (all pages) ---------- */
+.burger{flex:none;align-self:stretch;width:52px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  background:var(--black);border:0;padding:0;cursor:pointer;z-index:2}
+.burger span{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.burger:focus-visible,.menu a:focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
+.menu{position:fixed;top:var(--ticker-h);right:0;z-index:49;width:min(320px,100vw);max-height:calc(100vh - var(--ticker-h));overflow:auto;
+  display:flex;flex-direction:column;background:#071c27;box-shadow:0 18px 40px rgba(0,0,0,.45);border-bottom-left-radius:10px}
+.menu[hidden]{display:none}
+.menu a{padding:15px 22px;color:#fff;text-decoration:none;font-family:var(--font-display);font-weight:600;font-size:1rem;
+  letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.08)}
+.menu a:hover,.menu a[aria-current="page"]{background:rgba(255,255,255,.07);color:var(--sun)}
+.menu a.menu__cta{background:var(--teal);color:#fff;border-bottom:0;text-align:center}
+.menu a.menu__cta:hover{background:#12879a;color:#fff}
+@media (max-width:560px){.menu{width:100vw;border-radius:0}.burger{width:46px}}
+@media (prefers-reduced-motion:reduce){.burger span{transition:none}}
 </style>
 </head>
 <body>
@@ -332,7 +350,29 @@
     </div>
   </div>
   <a class="ticker__cta" href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener">Book a Court</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
 </div>
+
+<nav class="menu" id="site-menu" aria-label="Site menu" hidden>
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="play.html">Play</a>
+  <a href="train.html">Train</a>
+  <a href="juniors.html">ATX Juniors</a>
+  <a href="leagues.html">Leagues</a>
+  <a href="events.html">Host Events</a>
+  <a class="menu__cta" href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener">Book a Court</a>
+</nav>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('site-menu');
+  if(!b||!m)return;
+  function set(open){m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false')}
+  b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+  document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+})();
+</script>
 
 <!-- ============ SAND STAGE — LOOK STRAIGHT DOWN ============ -->
 <main class="stage">
@@ -393,7 +433,7 @@
 <footer class="venue">
   <span class="venue__pitch"><b>8 lit pro courts</b> · white sand · full bar · leagues &amp; tournaments</span>
   <span class="venue__meta">
-    <span>Open daily 8a–12a</span><span class="dot">·</span>
+    <span>Open daily 7a–11p</span><span class="dot">·</span>
     <a href="tel:+15128789459">(512) 878-9459</a><span class="dot">·</span>
     <a href="https://maps.google.com/?q=11000+Middle+Fiskville+Road+Bldg+E+Austin+TX+78753" target="_blank" rel="noopener">11000 Middle Fiskville Rd, Austin</a><span class="dot">·</span>
     <span class="venue__social">
