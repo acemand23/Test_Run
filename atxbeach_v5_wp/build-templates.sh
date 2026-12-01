@@ -22,6 +22,7 @@ $LINK = [
 transform () {  # $1 = source basename (no ext), $2 = dest basename
   { printf '%s\n' "$PREAMBLE"
     perl -0777 -pe '
+      s{^.*BETA-STYLES.*\n}{}m;
       s{href="index\.html}{href="<?php echo \$LINK['"'"'index'"'"']; ?>}g;
       s{href="play\.html}{href="<?php echo \$LINK['"'"'play'"'"']; ?>}g;
       s{href="train\.html}{href="<?php echo \$LINK['"'"'train'"'"']; ?>}g;
