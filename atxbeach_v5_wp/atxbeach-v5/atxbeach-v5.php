@@ -26,6 +26,7 @@ function atxbeach_v5_templates(): array {
         'atxb-juniors' => ['ATX Beach — ATX Juniors', 'templates/juniors.php'],
         'atxb-events'  => ['ATX Beach — Events',      'templates/events.php'],
         'atxb-leagues' => ['ATX Beach — Leagues',     'templates/leagues.php'],
+        'atxb-book'    => ['ATX Beach — Book a Court', 'templates/book.php'],
     ];
 }
 
@@ -42,6 +43,7 @@ function atxb_v5_slugs(): array {
         'juniors' => 'sand-juniors',
         'events'  => 'sand-events',
         'leagues' => 'sand-leagues',
+        'book'    => 'book-a-court',   // the existing live page: just switch its template
     ]);
 }
 

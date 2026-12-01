@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate the 5 WP page templates from the approved static mockup.
+# Regenerate the WP page templates from the approved static mockup.
 # Rewrites: asset paths -> plugin URL, X.html links -> WP permalinks, injects wp_head/wp_footer.
 set -euo pipefail
 SRC=~/code/beta/atxbeach_v5
@@ -15,6 +15,7 @@ $LINK = [
     '"'"'juniors'"'"' => esc_url(atxb_v5_url('"'"'juniors'"'"')),
     '"'"'events'"'"'  => esc_url(atxb_v5_url('"'"'events'"'"')),
     '"'"'leagues'"'"' => esc_url(atxb_v5_url('"'"'leagues'"'"')),
+    '"'"'book'"'"'    => esc_url(atxb_v5_url('"'"'book'"'"')),
 ];
 ?>'
 
@@ -27,6 +28,7 @@ transform () {  # $1 = source basename (no ext), $2 = dest basename
       s{href="juniors\.html}{href="<?php echo \$LINK['"'"'juniors'"'"']; ?>}g;
       s{href="events\.html}{href="<?php echo \$LINK['"'"'events'"'"']; ?>}g;
       s{href="leagues\.html}{href="<?php echo \$LINK['"'"'leagues'"'"']; ?>}g;
+      s{href="book\.html}{href="<?php echo \$LINK['"'"'book'"'"']; ?>}g;
       s{url\(images/}{url(<?php echo \$ATXB; ?>images/}g;
       s{src="images/}{src="<?php echo \$ATXB; ?>images/}g;
       s{href="pages\.css"}{href="<?php echo \$ATXB; ?>pages.css"}g;
@@ -56,4 +58,5 @@ transform train    train
 transform juniors  juniors
 transform events   events
 transform leagues  leagues
+transform book     book
 echo "done."
