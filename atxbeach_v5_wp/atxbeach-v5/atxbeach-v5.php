@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ATX Beach v5 (Aerial)
  * Description:        Renders the approved ATX Beach "aerial court" homepage and its five sub-pages (Play, Train, ATX Juniors, Events, Leagues) as standalone, full-bleed page templates — no theme chrome. Assign a template to a Page under Page Attributes → Template. Deactivating the plugin instantly removes the templates (a built-in rollback lever); the pages themselves are never deleted.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Author:            Digaball
  * License:           GPL-2.0-or-later
  * Requires at least: 6.0
@@ -11,7 +11,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('ATXBEACH_V5_VER', '1.1.0'); // also cache-busts pages.css / brand.css
+define('ATXBEACH_V5_VER', '1.1.1'); // also cache-busts pages.css / brand.css
 define('ATXBEACH_V5_DIR', plugin_dir_path(__FILE__));
 define('ATXBEACH_ASSETS', plugins_url('assets/', __FILE__)); // note: trailing slash
 

@@ -49,10 +49,10 @@ html[data-style] body.page-play,html[data-style] body.page-leagues{--c:var(--a-p
 html[data-style] body.page-train{--c:var(--a-train);--c-deep:var(--a-train-deep)}
 html[data-style] body.page-juniors{--c:var(--a-juniors);--c-deep:var(--a-juniors-deep)}
 html[data-style] body.page-events{--c:var(--a-events);--c-deep:var(--a-events-deep)}
-html[data-style] .court[href^="play"]{--c:var(--a-play)!important;--c-deep:var(--a-play-deep)}
-html[data-style] .court[href^="train"]{--c:var(--a-train)!important;--c-deep:var(--a-train-deep)}
-html[data-style] .court[href^="juniors"]{--c:var(--a-juniors)!important;--c-deep:var(--a-juniors-deep)}
-html[data-style] .court[href^="events"]{--c:var(--a-events)!important;--c-deep:var(--a-events-deep)}
+html[data-style] .court[href*="play"]{--c:var(--a-play)!important;--c-deep:var(--a-play-deep)}
+html[data-style] .court[href*="train"]{--c:var(--a-train)!important;--c-deep:var(--a-train-deep)}
+html[data-style] .court[href*="juniors"]{--c:var(--a-juniors)!important;--c-deep:var(--a-juniors-deep)}
+html[data-style] .court[href*="events"]{--c:var(--a-events)!important;--c-deep:var(--a-events-deep)}
 
 /* ---------- apply ---------- */
 html[data-style] body{background:var(--t-bg);background-attachment:fixed;color:var(--t-fg)}
