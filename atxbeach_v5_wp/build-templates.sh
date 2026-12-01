@@ -22,7 +22,6 @@ $LINK = [
 transform () {  # $1 = source basename (no ext), $2 = dest basename
   { printf '%s\n' "$PREAMBLE"
     perl -0777 -pe '
-      s{^.*BETA-STYLES.*\n}{}m;
       s{href="index\.html}{href="<?php echo \$LINK['"'"'index'"'"']; ?>}g;
       s{href="play\.html}{href="<?php echo \$LINK['"'"'play'"'"']; ?>}g;
       s{href="train\.html}{href="<?php echo \$LINK['"'"'train'"'"']; ?>}g;
@@ -32,7 +31,8 @@ transform () {  # $1 = source basename (no ext), $2 = dest basename
       s{href="book\.html}{href="<?php echo \$LINK['"'"'book'"'"']; ?>}g;
       s{url\(images/}{url(<?php echo \$ATXB; ?>images/}g;
       s{src="images/}{src="<?php echo \$ATXB; ?>images/}g;
-      s{href="pages\.css"}{href="<?php echo \$ATXB; ?>pages.css"}g;
+      s{href="pages\.css"}{href="<?php echo \$ATXB; ?>pages.css?v=<?php echo ATXBEACH_V5_VER; ?>"}g;
+      s{href="brand\.css"}{href="<?php echo \$ATXB; ?>brand.css?v=<?php echo ATXBEACH_V5_VER; ?>"}g;
       s{__ATXB_ACTION__}{<?php echo esc_url(admin_url('"'"'admin-post.php'"'"')); ?>}g;
       s{<!--ATXB_NONCE-->}{<?php wp_nonce_field('"'"'atxb_host_inquiry'"'"', '"'"'atxb_nonce'"'"'); ?>}g;
       s{<!--ATXB_NOTICE-->}{<?php atxb_host_notice(); ?>}g;
@@ -47,11 +47,12 @@ transform () {  # $1 = source basename (no ext), $2 = dest basename
 
 # Sync assets from the mockup: shared CSS + only the images the pages actually reference.
 cp "$SRC/pages.css" "$P/assets/pages.css"
+cp "$SRC/brand.css" "$P/assets/brand.css"
 rm -rf "$P/assets/images"
 grep -rhoE "images/[a-zA-Z0-9/._-]+\.(jpg|jpeg|png)" "$SRC"/*.html | sort -u | while IFS= read -r rel; do
   mkdir -p "$P/assets/$(dirname "$rel")"; cp "$SRC/$rel" "$P/assets/$rel"
 done
-echo "  synced assets ($(find "$P/assets/images" -type f | wc -l | tr -d ' ') images + pages.css)"
+echo "  synced assets ($(find "$P/assets/images" -type f | wc -l | tr -d ' ') images + pages.css + brand.css)"
 
 transform index   home
 transform play     play

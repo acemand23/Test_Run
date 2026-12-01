@@ -8,10 +8,11 @@ $LINK = [
     'juniors' => esc_url(atxb_v5_url('juniors')),
     'events'  => esc_url(atxb_v5_url('events')),
     'leagues' => esc_url(atxb_v5_url('leagues')),
+    'book'    => esc_url(atxb_v5_url('book')),
 ];
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-style="a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +22,8 @@ $LINK = [
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <?php wp_head(); ?>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?php echo $ATXB; ?>pages.css">
+<link rel="stylesheet" href="<?php echo $ATXB; ?>pages.css?v=<?php echo ATXBEACH_V5_VER; ?>">
+<link rel="stylesheet" href="<?php echo $ATXB; ?>brand.css?v=<?php echo ATXBEACH_V5_VER; ?>">
 </head>
 <body class="page-play">
 
@@ -49,8 +51,30 @@ $LINK = [
       <span class="ticker__item">🍹 Turtle Shack: full bar, 7 TVs, cold drinks &amp; concessions</span>
     </div>
   </div></div>
-  <a class="ticker__cta" href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener">Book a Court</a>
+  <a class="ticker__cta" href="<?php echo $LINK['book']; ?>">Book a Court</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
 </div>
+
+<nav class="menu" id="site-menu" aria-label="Site menu" hidden>
+  <a href="<?php echo $LINK['index']; ?>">Home</a>
+  <a href="<?php echo $LINK['play']; ?>" aria-current="page">Play</a>
+  <a href="<?php echo $LINK['train']; ?>">Train</a>
+  <a href="<?php echo $LINK['juniors']; ?>">ATX Juniors</a>
+  <a href="<?php echo $LINK['leagues']; ?>">Leagues</a>
+  <a href="<?php echo $LINK['events']; ?>">Host Events</a>
+  <a class="menu__cta" href="<?php echo $LINK['book']; ?>">Book a Court</a>
+</nav>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('site-menu');
+  if(!b||!m)return;
+  function set(open){m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false')}
+  b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+  document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+})();
+</script>
 
 <main>
   <!-- court-style hero -->
@@ -61,7 +85,7 @@ $LINK = [
       <h1>Get on the sand.</h1>
       <p>Reserve one of our 8 pro courts for your crew, or drop into open play and jump straight into games. Court reservations run through YourCourts; open play runs on an ATX Beach membership.</p>
       <div class="actions">
-        <a href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener" class="btn btn-accent">Book a Court</a>
+        <a href="<?php echo $LINK['book']; ?>" class="btn btn-accent">Book a Court</a>
         <a href="https://goteamup.com/w9142954/p/9142954-atx-beach/memberships/223927/" target="_blank" rel="noopener" class="btn btn-ghost">Join Open Play</a>
       </div>
     </div>
@@ -112,7 +136,7 @@ $LINK = [
     <div class="split">
       <div class="sand prose">
         <h2>Open play &amp; court rentals</h2>
-        <p>Whether you're rallying with friends or looking to meet new players, ATX Beach keeps the courts busy from morning to midnight.</p>
+        <p>Whether you're rallying with friends or looking to meet new players, ATX Beach keeps the courts busy from 7am to 11pm.</p>
         <h3>Court reservations</h3>
         <ul>
           <li>Book any of 8 professional-grade sand courts by the hour.</li>
@@ -136,9 +160,9 @@ $LINK = [
         <span class="label">Powered by YourCourts</span>
         <h3>Ready to play?</h3>
         <p>Reserve a court or find an open play session. Waivers and check-in are handled at the venue.</p>
-        <a href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener" class="btn btn-accent">Book a Court</a>
-        <a href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener" class="btn btn-outline">See Open Play Times</a>
-        <p class="fine">Opens YourCourts in a new tab.</p>
+        <a href="<?php echo $LINK['book']; ?>" class="btn btn-accent">Book a Court</a>
+        <a href="<?php echo $LINK['book']; ?>" class="btn btn-outline">See Open Play Times</a>
+        <p class="fine">Live court schedule, powered by YourCourts.</p>
       </aside>
     </div>
   </div></section>
@@ -214,7 +238,7 @@ $LINK = [
       <h2>Bring the crew. We've got the courts.</h2>
       <p>Eight courts, shade for days, and the Turtle Shack bar steps away. Book your spot and we'll see you on the sand.</p>
       <div class="actions">
-        <a href="https://atxbeach.com/book-a-court/" target="_blank" rel="noopener" class="btn btn-accent">Book Now</a>
+        <a href="<?php echo $LINK['book']; ?>" class="btn btn-accent">Book Now</a>
         <a href="<?php echo $LINK['index']; ?>" class="btn btn-ghost">Back to Courts</a>
       </div>
     </div>
@@ -224,7 +248,7 @@ $LINK = [
 <footer class="venue">
   <span class="venue__pitch"><b>8 lit pro courts</b> · white sand · full bar · leagues &amp; tournaments</span>
   <span class="venue__meta">
-    <span>Open daily 8a–12a</span><span class="dot">·</span>
+    <span>Open daily 7a–11p</span><span class="dot">·</span>
     <a href="tel:+15128789459">(512) 878-9459</a><span class="dot">·</span>
     <a href="https://maps.google.com/?q=11000+Middle+Fiskville+Road+Bldg+E+Austin+TX+78753" target="_blank" rel="noopener">11000 Middle Fiskville Rd, Austin</a><span class="dot">·</span>
     <span class="venue__social">

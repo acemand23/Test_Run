@@ -1,0 +1,96 @@
+/* ============================================================
+   ATX Beach v5 — brand styling ("Deep Water")
+   Palette from the ATX Beach Canva Brand Kit:
+     #315663 slate teal · #538fae blue · #bb987e sand · #7ebba2 seafoam · #000 · #fff
+   Loaded after pages.css (and the home page's inline CSS); applies when
+   <html data-style="a">. Headings use Roboto Slab as a stand-in until the
+   brand kit's slab font is confirmed.
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800;900&display=swap");
+
+/* ---------- shared defaults for every brand style ---------- */
+html[data-style]{
+  --t-on-c:#fff;
+  --t-card-border:0 solid transparent;
+  --t-card-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 34px -22px rgba(0,0,0,.6);
+  /* section accents (white text is legible on all four) */
+  --a-play:#3f7896;    --a-play-deep:#2b5a73;
+  --a-train:#315663;   --a-train-deep:#1f3a44;
+  --a-juniors:#96735a; --a-juniors-deep:#6f523d;
+  --a-events:#3a8268;  --a-events-deep:#275e4a;
+}
+html[data-style="a"]{
+  --font-display:'Roboto Slab','Rockwell',Georgia,serif;
+}
+html[data-style="a"] :is(h1,h2,h3,.court__label){font-weight:800;letter-spacing:0}
+html[data-style="a"] .phero h1{font-size:clamp(2rem,5.6vw,3.7rem)}
+html[data-style="a"] .court__label{font-size:clamp(1.35rem,2.2vw,1.95rem);line-height:1.02}
+
+/* ---------- A · Deep Water (dark slate field, warm sand cards) ---------- */
+html[data-style="a"]{
+  --t-bg:radial-gradient(130% 90% at 50% -8%,rgba(83,143,174,.45),transparent 60%),linear-gradient(168deg,#315663 0%,#1b333c 100%);
+  --t-fg:#eef4f5; --t-head:#fff; --t-soft:rgba(238,244,245,.82);
+  --t-eyebrow:#7ebba2; --t-eyebrow-hero:#a9d6c3; --t-link:#a9d6c3; --t-span:#7ebba2;
+  --t-bar:linear-gradient(180deg,#27464f,#1b333c); --t-bar-brand:#000;
+  --t-flag:#bb987e; --t-flag-fg:#1b1b1b; --t-cta:#3f7896; --t-cta-fg:#fff; --t-hi:#7ebba2;
+  --t-menu:#1b333c;
+  --t-card:linear-gradient(180deg,#f6efe8,#e9dccf); --t-card-fade:rgba(233,220,207,.6); --t-paint:rgba(255,255,255,.92);
+  --ink:#1f3038; --muted:#4d5f66; --line:#d9c7b6;
+  --t-hero-a:rgba(27,51,60,.5); --t-hero-b:rgba(27,51,60,.88);
+  --t-foot:#000; --t-fab:#bb987e; --t-fab-fg:#1b1b1b;
+}
+
+/* ---------- map the old token names onto the brand palette ---------- */
+html[data-style]{
+  --teal:var(--a-play); --coral:var(--a-train); --gold:var(--a-juniors); --purple:var(--a-events);
+  --sun:var(--t-hi); --c:var(--a-play); --c-deep:var(--a-play-deep);
+}
+html[data-style] body.page-play,html[data-style] body.page-leagues{--c:var(--a-play);--c-deep:var(--a-play-deep)}
+html[data-style] body.page-train{--c:var(--a-train);--c-deep:var(--a-train-deep)}
+html[data-style] body.page-juniors{--c:var(--a-juniors);--c-deep:var(--a-juniors-deep)}
+html[data-style] body.page-events{--c:var(--a-events);--c-deep:var(--a-events-deep)}
+html[data-style] .court[href^="play"]{--c:var(--a-play)!important;--c-deep:var(--a-play-deep)}
+html[data-style] .court[href^="train"]{--c:var(--a-train)!important;--c-deep:var(--a-train-deep)}
+html[data-style] .court[href^="juniors"]{--c:var(--a-juniors)!important;--c-deep:var(--a-juniors-deep)}
+html[data-style] .court[href^="events"]{--c:var(--a-events)!important;--c-deep:var(--a-events-deep)}
+
+/* ---------- apply ---------- */
+html[data-style] body{background:var(--t-bg);background-attachment:fixed;color:var(--t-fg)}
+html[data-style] .stage{background:var(--t-bg)}
+html[data-style] .panel-head h2,html[data-style] .stage__intro h1{color:var(--t-head);text-shadow:none}
+html[data-style] .stage__intro h1 span{color:var(--t-span)}
+html[data-style] .panel-head p,html[data-style] .note,html[data-style] .rates-note{color:var(--t-soft)}
+html[data-style] .eyebrow,html[data-style] .panel-head .eyebrow,html[data-style] .stage__intro .eyebrow{color:var(--t-eyebrow)}
+html[data-style] .phero .eyebrow{color:var(--t-eyebrow-hero)}
+html[data-style] .inline-link{color:var(--t-link)}
+
+html[data-style] .ticker{background:var(--t-bar)}
+html[data-style] .ticker__brand,html[data-style] .burger{background:var(--t-bar-brand)}
+html[data-style] .ticker__flag{background:var(--t-flag);color:var(--t-flag-fg)}
+html[data-style] .ticker__cta,html[data-style] .menu a.menu__cta{background:var(--t-cta);color:var(--t-cta-fg)}
+html[data-style] .ticker__cta:hover,html[data-style] .menu a.menu__cta:hover{background:var(--t-cta);color:var(--t-cta-fg);filter:brightness(.93)}
+html[data-style] .menu{background:var(--t-menu)}
+
+html[data-style] .sand,html[data-style] .court{background:var(--t-card);color:var(--ink);border:var(--t-card-border);box-shadow:var(--t-card-shadow)}
+html[data-style] .court::before{border-color:var(--t-paint);box-shadow:none}
+html[data-style] .court__photo::after{background:linear-gradient(180deg,rgba(8,26,34,.18) 0%,transparent 24%,transparent 74%,var(--t-card-fade) 100%)}
+html[data-style] .court__label{color:var(--ink);text-shadow:none}
+html[data-style] .court__tag{color:var(--c-deep)}
+html[data-style] :is(.court__desc,.prose>p,.prose li,.tier li){color:var(--muted)}
+html[data-style] :is(.btn-accent,.court__cta){color:var(--t-on-c)}
+/* banner buttons are white, so they need dark text (was white-on-white) */
+html[data-style] .cta .btn-accent{background:#fff;color:var(--c-deep)}
+
+html[data-style] .phero::before{background:linear-gradient(180deg,var(--t-hero-a),var(--t-hero-b)),
+  linear-gradient(115deg,color-mix(in srgb,var(--c) 55%,transparent) 0%,transparent 58%)}
+html[data-style] .venue{background:var(--t-foot)}
+html[data-style] .waiver-fab,html[data-style] .waiver-fab:hover{background:var(--t-fab);color:var(--t-fab-fg)}
+
+/* the WordPress theme recolours every a:hover; keep our link colours on hover */
+html[data-style] :is(.btn-accent,.court__cta):hover{color:var(--t-on-c)}
+html[data-style] .cta .btn-accent:hover{color:var(--c-deep)}
+html[data-style] .btn-ghost:hover{color:#fff}
+html[data-style] .btn-outline:hover{color:var(--c-deep)}
+html[data-style] .court:hover{color:var(--ink)}
+html[data-style] .inline-link:hover{color:var(--t-link);text-decoration:underline}
+html[data-style] :is(.ticker__brand,.breadcrumb a):hover{color:#fff}
