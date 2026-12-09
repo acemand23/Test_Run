@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aussie's — Concept A · Night Game (round 2)</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body)}
+img{max-width:100%}a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{margin:0;font-family:var(--disp);text-wrap:balance}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r-btn);font-weight:700;border:2px solid var(--line);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.btn.go:hover{filter:brightness(1.07)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.eyebrow{font:700 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--eyebrow)}
+.fine{font-size:13px;color:var(--mute)}
+section{padding:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--mute);max-width:460px}
+.today{font-size:13.5px;font-weight:600}
+.today .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+header.top{position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo img{display:block;height:50px;width:auto;mix-blend-mode:screen}
+nav{display:flex;gap:4px;margin-left:auto;font-weight:600;font-size:15px}
+nav a{padding:10px 12px;border-radius:8px}
+header.top .btn{min-height:42px}
+.haps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hap{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);transition:.15s}
+.hap:hover{transform:translateY(-3px);border-color:var(--accent)}
+.hap p{color:var(--mute);font-size:15px}.hap .more{margin-top:auto;padding-top:6px;font-weight:700;color:var(--link)}
+.when{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--eyebrow)}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.days button{min-height:44px;padding:0 16px;border-radius:var(--r-btn);border:1px solid var(--line);background:var(--panel);color:var(--mute);font:600 14px var(--body);cursor:pointer}
+.days button[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.special{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.special ul{margin:0;padding-left:18px;color:var(--mute)}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fd{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.fd img{display:block;width:100%;height:210px;object-fit:cover}
+.fd div{padding:18px 20px 20px}.fd p{color:var(--mute);font-size:15px;margin-top:6px}
+.place{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.place img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.place p{color:var(--mute);margin-top:14px;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.stats div{padding:14px 10px;border:1px solid var(--line);border-radius:var(--r);text-align:center;font-size:13px;color:var(--mute);background:var(--panel)}
+.stats b{display:block;font:var(--stat);color:var(--stat-c);line-height:1}
+.vb-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}
+.vb{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--r);border:1px solid var(--vb-line);background:var(--vb-panel)}
+.vb p{color:var(--vb-mute);font-size:15px}.vb .btn{margin-top:auto;align-self:flex-start;border-color:var(--vb-line)}
+.vb .btn.go{border-color:var(--accent)}
+.nights{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.nights li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--vb-line);font-size:15px}
+.nights span{color:var(--vb-mute)}
+.party{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.party img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r)}
+.party p{color:var(--mute);margin:14px 0 20px;max-width:520px}
+.party .row{display:flex;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+footer{padding:56px 0 100px}
+.visit{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+.visit h4{font:700 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--f-eyebrow);margin-bottom:10px}
+.visit p{margin-top:12px}.vlogo{display:block;height:54px;width:auto;border-radius:6px}
+.tel{font-weight:700}
+.hours,.flinks{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:14px;max-width:300px;padding:3px 0}
+.flinks li{padding:3px 0}
+.mock{position:fixed;left:12px;bottom:12px;z-index:30;background:#000;border:1px solid #333;color:#b9c0c8;font:12px system-ui;padding:6px 10px;border-radius:6px}
+.mock a{color:#ffc81f}
+@media(max-width:900px){
+ nav{display:none}.haps{grid-template-columns:1fr 1fr}.special,.foods,.place,.vb-grid,.party,.visit{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}section{padding:52px 0}header.top .wrap{height:60px}.logo img{height:42px}
+ header.top .btn{margin-left:auto}
+}
+@media(max-width:520px){.haps,.nights{grid-template-columns:1fr}.fd img{height:180px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+:root{--bg:#0a0c0f;--panel:#13171c;--line:#262d36;--text:#f3f5f7;--mute:#9da7b3;--accent:#ffc81f;--on-accent:#111;--focus:#ffc81f;
+ --eyebrow:#ffc81f;--link:#ffc81f;--disp:Anton,Impact,sans-serif;--body:Inter,system-ui,sans-serif;--r:10px;--r-btn:6px;
+ --stat:400 40px Anton,Impact,sans-serif;--stat-c:#ffc81f;--vb-panel:#13171c;--vb-line:#2c3540;--vb-mute:#9da7b3;--f-eyebrow:#ffc81f}
+h1,h2,h3{font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+h2{font-size:clamp(38px,5.4vw,62px);margin-top:8px}h3{font-size:25px}
+.today{background:var(--accent);color:#111}.today b{font-weight:800}
+header.top{background:rgba(10,12,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav a{color:var(--mute)}nav a:hover,nav a.cur{color:var(--text)}nav a.cur{box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+.hero{position:relative;border-bottom:1px solid var(--line);
+ background:linear-gradient(90deg,rgba(10,12,15,.95) 0%,rgba(10,12,15,.8) 48%,rgba(10,12,15,.35) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 40%),url(../img/bar-screens.jpg) center/cover no-repeat,var(--bg)}
+.hero .wrap{padding-top:96px;padding-bottom:64px}
+.hero h1{font-size:clamp(50px,9.4vw,128px);max-width:11ch}.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:540px;color:#c6ced7;font-size:18px;margin:22px 0 28px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.hero .card{margin-top:44px;display:inline-flex;gap:18px;align-items:center;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(19,23,28,.88)}
+.hero .card b{font:400 22px Anton;text-transform:uppercase;color:var(--accent);letter-spacing:.02em}
+section{border-bottom:1px solid var(--line)}
+.special{background:linear-gradient(120deg,var(--panel),#1f1a10)}.special h3{font-size:clamp(30px,4vw,44px);color:var(--accent);margin-top:6px}
+#volleyball{background:#0e1216}
+.vb-main{border-color:#5a4a12;background:linear-gradient(140deg,#17140a,#13171c)}
+.vb h3{font-size:28px}
+.tel{color:var(--text)}.visit p,.hours,.flinks{color:var(--mute)}
+@media(max-width:900px){.hero .wrap{padding-top:56px;padding-bottom:44px}}
+</style>
+</head>
+<body class="c-a">
+
+<div class="today"><div class="wrap"><span><b>Open today</b> · <span id="t-hours"></span></span><span><b>Today's special</b> · <span id="t-special"></span></span><span><b>Happy Hour</b> · Mon–Fri 1–6</span></div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><img src="../img/logo-on-black.jpg" alt="Aussie's Grill &amp; Beach Bar" width="210" height="50"></a>
+  <nav aria-label="Main" data-nav class=""><a href="#eat">Eat & Drink</a><a href="#specials">Specials</a><a href="#volleyball">Volleyball</a><a href="#parties">Parties</a><a href="#visit">Visit</a></nav>
+  <a class="btn go" href="#volleyball">League sign-up</a>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">Barton Springs Rd · Austin · Since 1989</div>
+  <h1>Burgers. Cold beer. <em>A beach out back.</em></h1>
+  <p>Austin's grill and beach bar: fourteen drafts, fourteen screens, a big patio and real sand. Come hungry, stay for the game.</p>
+  <div class="row"><a class="btn go" href="#eat">See the food</a><a class="btn" href="#visit">Hours &amp; directions</a></div>
+  <div><a class="card" href="#specials"><span class="eyebrow"><span id="h-day"></span> special</span><b id="h-special"></b><span style="color:var(--mute)">All week →</span></a></div>
+</div></div>
+
+<section id="happening"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">What's happening</div><h2>This week at Aussie's</h2></div><p>Specials, game days and what's on the sand.</p></div>
+  <div class="haps"><a class="hap" href="#volleyball"><span class="when">January</span><h3>Spring league sign-up opens</h3><p>First week of January. Teams and draft nights. Get your account ready now.</p><span class="more">How to sign up →</span></a><a class="hap" href="#specials"><span class="when">Mon–Fri · 1–6</span><h3>Happy Hour</h3><p>$1 off drafts, $4 wells, $3 off appetizers.</p><span class="more">Daily specials →</span></a><a class="hap" href="#place"><span class="when">Every game day</span><h3>Watch it here</h3><p>14 HD screens with NFL Sunday Ticket, NBA League Pass, NCAA and MLB.</p><span class="more">The bar →</span></a><a class="hap" href="#volleyball"><span class="when">Most weekends</span><h3>Tournaments on the sand</h3><p>Triples, fours and blind draws. Come play, or grab a patio seat and watch.</p><span class="more">Tournaments →</span></a></div>
+</div></section>
+
+<section id="eat"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">Eat &amp; drink</div><h2>From the grill</h2></div><p>Open to close, dine-in. <a href="#" style="color:var(--link);font-weight:700">See the full menu →</a></p></div>
+  <div class="foods"><div class="fd"><img src="../img/burger-bacon.jpg" alt="Bacon jalapeño cheeseburger with hand-cut fries" loading="lazy"><div><h3>Burgers</h3><p>The finest in Austin. Plus sandwiches, tacos, chops and salads.</p></div></div><div class="fd"><img src="../img/tacos-beer.jpg" alt="Plate of chicken tacos with a draft beer" loading="lazy"><div><h3>Tacos & plates</h3><p>Chicken fried steak, fish and chips, broiled pork chop.</p></div></div><div class="fd"><img src="../img/beer-bucket.jpg" alt="Bucket of iced beers on the bar" loading="lazy"><div><h3>14 drafts, full bar</h3><p>Cold pitchers, buckets and house margaritas.</p></div></div></div>
+  <div id="specials" style="margin-top:44px"><div class="head" style="margin-bottom:16px"><div><div class="eyebrow">Daily specials</div><h3 style="font-size:34px;margin-top:6px">A different one every day</h3></div><p>Happy Hour Monday–Friday 1–6: $1 off drafts, $4 wells, $3 off appetizers.</p></div>
+  <div class="days" role="tablist" id="days" aria-label="Day of the week"></div><div class="special"><div><div class="eyebrow" id="s-day"></div><h3 id="s-food"></h3></div><ul id="s-drinks"></ul></div></div>
+</div></section>
+
+<section id="place"><div class="wrap place">
+  <img src="../img/entrance.jpg" alt="The timber entrance to Aussie's on Barton Springs Road" loading="lazy">
+  <div><div class="eyebrow">The place</div><h2>Your game-day spot since 1989</h2><p>A grill, a full bar and a beach, a few minutes from downtown on Barton Springs Road. Come for lunch, stay for the game, and there is a real sand court out back if you feel like playing.</p><div class="stats"><div><b>1989</b>pouring since</div><div><b>14</b>draft beers</div><div><b>14</b>HD screens</div><div><b>2</b>sand courts</div></div></div>
+</div></section>
+
+<section id="volleyball"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">On the sand</div><h2>Volleyball</h2></div><p>Two sand courts behind the bar. Leagues on weeknights, tournaments on weekends, courts by the hour.</p></div>
+  
+<div class="vb-grid">
+  <div class="vb vb-main">
+    <div class="eyebrow">Leagues</div>
+    <h3>Spring sign-up opens the first week of January</h3>
+    <p>Sign your team up, or sign up on your own for a draft night. Schedules, standings and payments are all online.</p>
+    <ul class="nights"><li><b>Monday</b><span>6s</span></li><li><b>Tuesday</b><span>6s · early and late</span></li><li><b>Wednesday</b><span>4s draft</span></li><li><b>Thursday</b><span>4s draft</span></li></ul>
+    <p class="fine">Nights shown are last season's line-up; spring nights and prices are being confirmed. Last season: $525 a team for 7 weeks.</p>
+    <a class="btn go" href="https://aussies.vballmanager.com/">League sign-up</a>
+  </div>
+  <div class="vb">
+    <div class="eyebrow">Tournaments</div>
+    <h3>Most weekends</h3>
+    <p>Triples, fours and blind draws. Registration opens 30 days out; refunds up to 72 hours before first serve.</p>
+    <a class="btn" href="https://aussies.vballmanager.com/">See tournaments</a>
+  </div>
+  <div class="vb">
+    <div class="eyebrow">Court rental</div>
+    <h3>From $20 an hour</h3>
+    <p>$20 Monday–Thursday, $30 Friday–Sunday. Courts open at 9 AM. Big group? Call 512.480.0952.</p>
+    <a class="btn" href="#">Book a court</a>
+  </div>
+</div>
+</div></section>
+
+<section id="parties"><div class="wrap party">
+  <div><div class="eyebrow">Parties &amp; events</div><h2>Bring the whole crew</h2><p>Birthdays, team nights, company outings, fundraisers and watch parties, for 10 to 200. Take a few tables, the patio, or the whole place with the sand courts. Tell us the date and the head count; we handle food, drinks and the set-up.</p>
+    <div class="row"><a class="btn go" href="tel:5124800952">Call 512.480.0952</a><a class="btn" href="#">Ask about a date</a></div><div class="chips"><span>10–200 guests</span><span>Patio &amp; courts</span><span>Catering from the grill</span><span>Fundraisers</span></div></div>
+  <img src="../img/courts-play.jpg" alt="The sand courts seen from the patio, umbrellas in the foreground" loading="lazy">
+</div></section>
+</main>
+<footer id="visit"><div class="wrap">
+<div class="visit">
+  <div><img class="vlogo" src="../img/logo-on-black.jpg" alt="Aussie's Grill &amp; Beach Bar" width="227" height="54">
+    <p>306 Barton Springs Rd<br>Austin, TX 78704<br><a class="tel" href="tel:5124800952">512.480.0952</a></p>
+    <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=306+Barton+Springs+Rd+Austin+TX+78704">Get directions</a></p></div>
+  <div><h4>Hours</h4><ul class="hours"><li><span>Monday</span><span>11 AM – 11 PM</span></li><li><span>Tuesday – Friday</span><span>11 AM – midnight</span></li><li><span>Saturday</span><span>10 AM – midnight</span></li><li><span>Sunday</span><span>10 AM – 11 PM</span></li></ul><p class="fine">Happy Hour Monday–Friday 1–6.</p></div>
+  <div><h4>On this page</h4><ul class="flinks"><li><a href="#eat">Eat & Drink</a></li><li><a href="#specials">Specials</a></li><li><a href="#volleyball">Volleyball</a></li><li><a href="#parties">Parties</a></li><li><a href="#visit">Visit</a></li><li><a href="https://aussies.vballmanager.com/">My volleyball account</a></li></ul></div>
+</div></div></footer>
+
+<div class="mock">Concept A · Night Game · round 2 · <a href="index.html">all concepts</a></div>
+<script>
+var S=[["Sunday","$5 Margaritas, Bloody Marys & Mimosas",["$1 off Miller Lite & Coors Light pints"],"10 AM – 11 PM"],
+["Monday","$9.99 All Burgers",["$1 off Landshark pints","$1 off Blind Squirrel shots"],"11 AM – 11 PM"],
+["Tuesday","$9.99 All Tacos",["$1 off BEERita pints","$1 off all tequilas"],"11 AM – midnight"],
+["Wednesday","$9.99 Chicken Fried Steak",["$1 off Yuengling pints","$1 off Fireball shots"],"11 AM – midnight"],
+["Thursday","$11.99 Broiled Pork Chop",["$3 off all pitchers","$6 Vodka / Red Bull"],"11 AM – midnight"],
+["Friday","$9.99 Fish & Chips or Catfish",["$1 off Modelo & Pacifico pints","$1 off all margaritas"],"11 AM – midnight"],
+["Saturday","$5 Margaritas, Bloody Marys & Mimosas",["$1 off Miller Lite & Coors Light pints"],"10 AM – midnight"]];
+var ON=[["Tournaments most weekends","NFL Sunday Ticket"],["League night","Happy Hour 1–6"],["League night","Happy Hour 1–6"],
+["League night","Happy Hour 1–6"],["League night","Happy Hour 1–6"],["Happy Hour 1–6","Courts open from 9 AM"],["Tournaments most weekends","Courts open from 9 AM"]];
+var today=new Date().getDay();
+function $(i){return document.getElementById(i)}
+function set(i,t){var e=$(i);if(e)e.textContent=t}
+set('t-hours',S[today][3]);set('t-special',S[today][1]);set('h-special',S[today][1]);set('h-day',S[today][0]);
+/* specials: day tabs */
+var days=$('days');
+function show(i){var d=S[i];set('s-day',d[0]+(i===today?' · today':''));set('s-food',d[1]);
+ $('s-drinks').innerHTML=d[2].map(function(x){return '<li>'+x+'</li>'}).join('');
+ [].forEach.call(days.children,function(b,j){b.setAttribute('aria-selected',j===i)});}
+if(days){S.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d[0].slice(0,3);b.setAttribute('role','tab');b.onclick=function(){show(i)};days.appendChild(b)});show(today);}
+/* specials: week grid */
+var wk=$('week');
+if(wk){for(var k=0;k<7;k++){var i=(k+1)%7,d=S[i];
+ wk.insertAdjacentHTML('beforeend','<div class="wd'+(i===today?' now':'')+'"><div class="wn">'+d[0].slice(0,3)+(i===today?' <span>today</span>':'')+'</div><div class="wf">'+d[1]+'</div><ul>'+d[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="wo">'+ON[i].join(' · ')+'</div><div class="wh">'+d[3]+'</div></div>');}}
+/* menu: mark the section in view */
+var links=[].slice.call(document.querySelectorAll('[data-nav] a[href^="#"]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+ ['eat','specials','happening','place','volleyball','parties','visit'].forEach(function(id){var s=$(id);if(s)io.observe(s)});}
+</script>
+</body>
+</html>
