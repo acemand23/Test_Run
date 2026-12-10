@@ -253,3 +253,61 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.05}
 .embed iframe{display:block;width:100%;height:2000px;border:0;border-radius:5px;background:#fff}
 @media (max-width:560px){.embed{padding:6px;margin:0 -8px}}
 .rates-note{margin:22px auto 0;max-width:70ch;text-align:center;color:rgba(233,243,246,.82);font-size:.95rem}
+
+/* ---------- Sponsors + Insights pages ---------- */
+.page-sponsors{--c:#1aa6b7;--c-deep:#0c5a73}
+.page-insights{--c:#f0a423;--c-deep:#a5680a}
+
+/* Filter chips (Insights) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.chip{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.82);
+  font-family:var(--font-display);font-weight:600;font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.14);transition:background .2s,color .2s,border-color .2s}
+.chip:hover{background:rgba(255,255,255,.14);color:#fff}
+.chip.active{background:var(--sun);color:var(--navy-deep);border-color:var(--sun)}
+
+/* Article cards */
+.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.article{display:flex;flex-direction:column;padding:0;overflow:hidden;transition:transform .2s;color:inherit}
+.article:hover{transform:translateY(-4px)}
+.article__thumb{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center;display:block}
+.article__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35) 100%)}
+.article__tag{position:absolute;top:10px;left:10px;z-index:2;padding:4px 10px;border-radius:4px;background:var(--sun);
+  color:var(--navy-deep);font-family:var(--font-display);font-weight:700;font-size:.66rem;letter-spacing:1px;text-transform:uppercase}
+.article__body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.article__cat{font-family:var(--font-display);font-size:.68rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--c-deep)}
+.article__title{font-family:var(--font-display);font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.3px;color:var(--ink);margin-top:5px;line-height:1.1}
+.article__excerpt{color:var(--muted);font-size:.9rem;margin-top:8px;line-height:1.5;flex:1}
+.article__by{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.article__by b{color:var(--ink);font-weight:700}
+.article__link{margin-top:12px;font-family:var(--font-display);font-weight:600;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;color:var(--c-deep)}
+.article--soon{opacity:.75;pointer-events:none}
+.article--soon .article__link{color:var(--muted)}
+
+/* Long-form article body */
+.longform{padding:36px clamp(22px,4vw,40px) 40px;line-height:1.75;color:var(--ink);font-size:1rem}
+.longform h2{font-size:1.5rem;text-transform:uppercase;color:var(--ink);letter-spacing:.3px;margin:28px 0 10px}
+.longform h3{font-size:1.1rem;text-transform:uppercase;color:var(--c-deep);letter-spacing:.5px;margin:20px 0 6px}
+.longform p{margin-bottom:14px;color:#3a2d16}
+.longform ul{margin:6px 0 16px 20px;color:#3a2d16}
+.longform ul li{margin-bottom:5px}
+.longform .lede{font-size:1.08rem;color:var(--c-deep);font-weight:500;line-height:1.6;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.longform blockquote{margin:16px 0;padding:14px 20px;background:color-mix(in srgb,var(--c) 10%,#fff);border-left:3px solid var(--c);
+  color:var(--ink);font-style:italic;border-radius:4px}
+
+/* Sponsor byline card on article pages */
+.sponsor-card{padding:20px 24px;display:flex;align-items:center;gap:16px}
+.sponsor-card__badge{flex:none;width:58px;height:58px;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,#fff);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;color:var(--c-deep);font-size:1rem;letter-spacing:1px}
+.sponsor-card__who{flex:1;min-width:0}
+.sponsor-card__who .tag{display:inline-block;font-family:var(--font-display);font-size:.66rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--sun);background:var(--navy-deep);padding:3px 9px;border-radius:3px}
+.sponsor-card__who h3{font-size:1.15rem;text-transform:uppercase;color:var(--ink);margin-top:5px}
+.sponsor-card__who p{font-size:.86rem;color:var(--muted);margin-top:3px}
+.sponsor-card__who a{color:var(--c-deep);font-weight:600;text-decoration:underline}
+
+@media (max-width:900px){
+  .articles{grid-template-columns:1fr}
+  .sponsor-card{flex-direction:column;text-align:center}
+}

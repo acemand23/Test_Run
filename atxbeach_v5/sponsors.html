@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-style="a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sponsors — Partner with ATX Beach | Beta</title>
+<meta name="description" content="Meet the sponsors behind ATX Beach — Austin's largest sand volleyball venue — and learn how to become one. Court-naming rights, event sponsorships, and community partnerships.">
+<meta property="og:title" content="Sponsors — Partner with ATX Beach">
+<meta property="og:description" content="Our sponsors + how to become one. 8 lit pro courts, year-round programming, Austin's biggest beach volleyball community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body class="page-sponsors">
+
+<!-- ticker -->
+<div class="ticker" role="region" aria-label="Latest news and deals">
+  <a class="ticker__brand" href="index.html" aria-label="ATX Beach home"><img src="images/photos/logo-white.png" alt="ATX Beach"></a>
+  <span class="ticker__flag" aria-hidden="true">News &amp; Deals</span>
+  <div class="ticker__viewport"><div class="ticker__track">
+    <div class="ticker__group">
+      <span class="ticker__item"><b>NEW</b> Summer memberships are open — train year-round on 8 pro courts</span>
+      <span class="ticker__item">🏐 Coed 4s &amp; 6s leagues forming now — grab your team's spot</span>
+      <span class="ticker__item">🎉 Book the whole venue — corporate &amp; private events, 8 courts + full bar</span>
+      <span class="ticker__item">☀️ Open play daily — check in at the Turtle Shack</span>
+      <span class="ticker__item"><b>DEAL</b> New-player clinic — first session on us</span>
+      <span class="ticker__item">🧒 ATX Juniors summer camps — spots filling fast</span>
+      <span class="ticker__item">🍹 Turtle Shack: full bar, 7 TVs, cold drinks &amp; concessions</span>
+    </div>
+    <div class="ticker__group" aria-hidden="true">
+      <span class="ticker__item"><b>NEW</b> Summer memberships are open — train year-round on 8 pro courts</span>
+      <span class="ticker__item">🏐 Coed 4s &amp; 6s leagues forming now — grab your team's spot</span>
+      <span class="ticker__item">🎉 Book the whole venue — corporate &amp; private events, 8 courts + full bar</span>
+      <span class="ticker__item">☀️ Open play daily — check in at the Turtle Shack</span>
+      <span class="ticker__item"><b>DEAL</b> New-player clinic — first session on us</span>
+      <span class="ticker__item">🧒 ATX Juniors summer camps — spots filling fast</span>
+      <span class="ticker__item">🍹 Turtle Shack: full bar, 7 TVs, cold drinks &amp; concessions</span>
+    </div>
+  </div></div>
+  <a class="ticker__cta" href="book.html">Book a Court</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+</div>
+
+<nav class="menu" id="site-menu" aria-label="Site menu" hidden>
+  <a href="index.html">Home</a>
+  <a href="play.html">Play</a>
+  <a href="train.html">Train</a>
+  <a href="juniors.html">ATX Juniors</a>
+  <a href="leagues.html">Leagues</a>
+  <a href="events.html">Host Events</a>
+  <a href="sponsors.html" aria-current="page">Sponsors</a>
+  <a href="insights.html">Insights</a>
+  <a class="menu__cta" href="book.html">Book a Court</a>
+</nav>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('site-menu');
+  if(!b||!m)return;
+  function set(open){m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false')}
+  b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+  document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+})();
+</script>
+
+<main>
+  <!-- court-style hero -->
+  <header class="phero" style="background-image:url(images/photos/venue-9465.jpg)">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Sponsors</div>
+      <span class="eyebrow">Sponsors &amp; Partners</span>
+      <h1>Partner with ATX Beach.</h1>
+      <p>Put your brand in front of Austin's biggest beach volleyball community — 8 lit pro courts, thousands of players, year-round leagues, tournaments, and events. Meet the sponsors already in our corner, and see how to join them.</p>
+      <div class="actions">
+        <a href="#become" class="btn btn-accent">Become a Sponsor</a>
+        <a href="insights.html" class="btn btn-ghost">Hear From Our Sponsors</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- current sponsors grid -->
+  <section class="panel"><div class="wrap">
+    <div class="panel-head">
+      <span class="eyebrow">Our Sponsors</span>
+      <h2>The crew in our corner</h2>
+      <p>Local businesses who back ATX Beach and the Austin volleyball community. Tap any card to visit their site or read what they've contributed.</p>
+    </div>
+    <div class="cards">
+
+      <div class="sand card" style="--c:var(--teal)">
+        <span class="partner__logo" aria-hidden="true">ACSC</span>
+        <h3>Austin Sport Chiropractic</h3>
+        <p>Keeping our players loose and healthy — sports chiro for beach volleyball, tennis, and recovery between tournaments.</p>
+        <a href="insights-chiro.html" class="btn btn-accent">Read Their Insights</a>
+      </div>
+
+      <div class="sand card" style="--c:var(--coral)">
+        <span class="partner__logo" aria-hidden="true">PT</span>
+        <h3>Sponsor Placeholder</h3>
+        <p>Local physical therapy / recovery partner — add logo and blurb here when we sign them.</p>
+        <a href="#become" class="btn btn-outline">Open Slot</a>
+      </div>
+
+      <div class="sand card" style="--c:var(--gold)">
+        <span class="partner__logo" aria-hidden="true">NUT</span>
+        <h3>Sponsor Placeholder</h3>
+        <p>Nutrition / hydration partner — sports drink, protein, meal prep brand.</p>
+        <a href="#become" class="btn btn-outline">Open Slot</a>
+      </div>
+
+      <div class="sand card" style="--c:var(--purple)">
+        <span class="partner__logo" aria-hidden="true">GEAR</span>
+        <h3>Sponsor Placeholder</h3>
+        <p>Beach gear &amp; apparel partner — sunwear, swim, performance apparel, bags.</p>
+        <a href="#become" class="btn btn-outline">Open Slot</a>
+      </div>
+
+      <div class="sand card" style="--c:var(--sun)">
+        <span class="partner__logo" aria-hidden="true">F&amp;B</span>
+        <h3>Sponsor Placeholder</h3>
+        <p>Food &amp; beverage partner — local brewery, kombucha, coffee, or snack brand.</p>
+        <a href="#become" class="btn btn-outline">Open Slot</a>
+      </div>
+
+      <div class="sand card" style="--c:var(--teal)">
+        <span class="partner__logo" aria-hidden="true">RE</span>
+        <h3>Sponsor Placeholder</h3>
+        <p>Community partner — real estate, fitness studio, insurance, auto, or local service business.</p>
+        <a href="#become" class="btn btn-outline">Open Slot</a>
+      </div>
+
+    </div>
+    <p class="note">Logo tiles are placeholders until artwork is supplied. Austin Sport Chiropractic is a sample write-up showing the Insights hand-off; swap for a real sponsor and copy when ready.</p>
+  </div></section>
+
+  <!-- become a sponsor: tiers -->
+  <section class="panel" id="become"><div class="wrap">
+    <div class="panel-head">
+      <span class="eyebrow">Become a Sponsor</span>
+      <h2>Three ways to partner</h2>
+      <p>Pick the level that fits your brand. Every tier includes on-site presence, digital reach across our player base, and a seat at the table for our biggest events (ATX Fit Fest, TruVolley Texas, member tournaments).</p>
+    </div>
+    <div class="tiers">
+
+      <div class="sand tier">
+        <span class="ribbon">Entry</span>
+        <h3>Rally</h3>
+        <div class="price">from $500 <span>/ year</span></div>
+        <ul>
+          <li>Logo on sponsors page &amp; footer rotation</li>
+          <li>Two shout-outs per quarter in News ticker</li>
+          <li>Guest article in Insights (we help with copy)</li>
+          <li>Member discount offer promoted on site</li>
+        </ul>
+        <a href="#inquire" class="btn btn-outline">Start With Rally</a>
+      </div>
+
+      <div class="sand tier featured">
+        <span class="ribbon">Most Popular</span>
+        <h3>Side Court</h3>
+        <div class="price">from $2,500 <span>/ year</span></div>
+        <ul>
+          <li>Everything in Rally, plus:</li>
+          <li>Banner on one of our 8 courts year-round</li>
+          <li>Featured sponsor card + priority Insights slot</li>
+          <li>Table / activation at one major event per year</li>
+          <li>Social co-posting + newsletter feature</li>
+        </ul>
+        <a href="#inquire" class="btn btn-accent">Join as Side Court</a>
+      </div>
+
+      <div class="sand tier">
+        <span class="ribbon">Flagship</span>
+        <h3>Center Court</h3>
+        <div class="price">let's talk</div>
+        <ul>
+          <li>Everything in Side Court, plus:</li>
+          <li>Court-naming rights on our marquee court</li>
+          <li>Presenting sponsor on a signature event</li>
+          <li>Permanent hero placement on the homepage</li>
+          <li>Dedicated newsletter features + co-branded clinics</li>
+        </ul>
+        <a href="#inquire" class="btn btn-outline">Talk to Us</a>
+      </div>
+
+    </div>
+    <p class="note">Sample tiers &amp; pricing — draft for mockup purposes, finalize before publishing.</p>
+  </div></section>
+
+  <!-- inquiry form -->
+  <section class="panel" id="inquire"><div class="wrap">
+    <div class="split">
+      <div class="sand prose">
+        <span class="eyebrow">Why sponsor ATX Beach</span>
+        <h2>You're reaching real players, every week.</h2>
+        <p>ATX Beach is Austin's largest sand volleyball venue — 8 lit pro courts, open daily 7a–11p, a full bar, and a packed calendar: open play, adult leagues, clinics, ATX Juniors, tournaments, and corporate events.</p>
+        <h3>What a sponsorship touches</h3>
+        <ul>
+          <li>On-court presence (court banners, net sleeves, scoreboards)</li>
+          <li>Digital: sponsors page, News ticker, Insights articles</li>
+          <li>Events: ATX Fit Fest, TruVolley Texas stops, member tournaments</li>
+          <li>Community: ATX Juniors camps, new-player clinics, leagues</li>
+        </ul>
+        <h3>Who it's a fit for</h3>
+        <ul>
+          <li>Sports health &amp; recovery (chiro, PT, massage, fitness)</li>
+          <li>Nutrition, hydration, food &amp; beverage brands</li>
+          <li>Gear &amp; apparel — swim, sun, performance</li>
+          <li>Local service businesses looking for an Austin audience</li>
+        </ul>
+      </div>
+
+      <aside class="sand aside">
+        <span class="label">Sponsor Inquiry</span>
+        <h3>Partner with ATX Beach</h3>
+        <p>Tell us what you're thinking and we'll route you to our events team with a sponsor kit.</p>
+        <form class="hostform" id="sponsorForm" novalidate>
+          <input type="text" name="hp" class="hp" tabindex="-1" aria-hidden="true" autocomplete="off">
+          <label>Your name
+            <input type="text" name="name" required placeholder="First Last">
+          </label>
+          <label>Company
+            <input type="text" name="company" required placeholder="Company / Brand">
+          </label>
+          <label>Email
+            <input type="email" name="email" required placeholder="you@example.com">
+          </label>
+          <label>Interested tier
+            <select name="tier">
+              <option>Not sure yet</option>
+              <option>Rally</option>
+              <option>Side Court</option>
+              <option>Center Court</option>
+              <option>Custom partnership</option>
+            </select>
+          </label>
+          <label>What you'd like to do
+            <textarea name="message" rows="4" placeholder="Court banner? Event activation? Guest article? Tell us what you have in mind."></textarea>
+          </label>
+          <div id="sponsor-notice" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary">Send Inquiry</button>
+          <p class="fine">Mockup form — wire to Copper / Mailchimp or an inbox before publishing.</p>
+        </form>
+      </aside>
+    </div>
+  </div></section>
+
+  <!-- CTA banner -->
+  <section class="panel"><div class="wrap">
+    <div class="cta">
+      <h2>Want to hear from our sponsors first?</h2>
+      <p>Insights is where our sponsors share real content — recovery, training, nutrition, and more — written for Austin's beach volleyball community.</p>
+      <div class="actions">
+        <a href="insights.html" class="btn btn-accent">Read Insights</a>
+        <a href="#inquire" class="btn btn-ghost">Become a Sponsor</a>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="venue">
+  <span class="venue__pitch"><b>8 lit pro courts</b> · white sand · full bar · leagues &amp; tournaments</span>
+  <span class="venue__meta">
+    <span>Open daily 7a–11p</span><span class="dot">·</span>
+    <a href="tel:+15128789459">(512) 878-9459</a><span class="dot">·</span>
+    <a href="https://maps.google.com/?q=11000+Middle+Fiskville+Road+Bldg+E+Austin+TX+78753" target="_blank" rel="noopener">11000 Middle Fiskville Rd, Austin</a><span class="dot">·</span>
+    <span class="venue__social">
+      <a href="https://www.instagram.com/atxbeach/" target="_blank" rel="noopener" aria-label="ATX Beach on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61553887867812" target="_blank" rel="noopener" aria-label="ATX Beach on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+    </span>
+  </span>
+</footer>
+
+<a class="waiver-fab" href="https://www.yourcourts.com/yourcourts/security/register/2892776" target="_blank" rel="noopener" aria-label="Sign your waiver">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  Sign Waiver
+</a>
+
+<script>
+(function(){
+  var f=document.getElementById('sponsorForm'),n=document.getElementById('sponsor-notice');
+  if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.hp && f.hp.value){ return; }
+    if(!f.checkValidity()){ f.reportValidity(); return; }
+    n.innerHTML='<div class="notice notice-ok">Thanks! Mockup: wire this to Copper / Mailchimp or route to a team inbox.</div>';
+    f.querySelector('button[type="submit"]').textContent='Sent';
+  });
+})();
+</script>
+
+</body>
+</html>
