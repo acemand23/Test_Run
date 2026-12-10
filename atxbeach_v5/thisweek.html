@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-style="a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This Week — What's on the sand | ATX Beach Beta</title>
+<meta name="description" content="This week at ATX Beach — open play, clinics, leagues, tournaments, and events. Your week on the sand, at a glance.">
+<meta property="og:title" content="This Week at ATX Beach">
+<meta property="og:description" content="Open play, clinics, leagues, tournaments, and events — this week on the sand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* This-Week flyer-specific layout */
+  .page-thisweek{--c:#25c3d6;--c-deep:#0c5a73}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:4px}
+  .day{padding:16px 14px 18px;display:flex;flex-direction:column;min-height:280px;position:relative}
+  .day.today{outline:3px solid var(--sun);outline-offset:-3px}
+  .day__head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+  .day__dow{font-family:var(--font-display);font-weight:700;font-size:.78rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--c-deep)}
+  .day__date{font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--ink);line-height:1}
+  .day__badge{position:absolute;top:10px;right:10px;font-family:var(--font-display);font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--navy-deep);background:var(--sun);padding:3px 7px;border-radius:3px}
+  .evt{display:block;padding:9px 10px;margin-bottom:7px;border-radius:5px;background:color-mix(in srgb,var(--c) 10%,#fff);border-left:3px solid var(--c)}
+  .evt + .evt{margin-top:0}
+  .evt .t{font-family:var(--font-display);font-weight:700;font-size:.74rem;letter-spacing:.6px;color:var(--c-deep);text-transform:uppercase;display:block}
+  .evt .n{font-size:.88rem;color:var(--ink);font-weight:600;display:block;margin-top:2px;line-height:1.25}
+  .evt.play    {--c:#1aa6b7}
+  .evt.train   {--c:#ff6b4a}
+  .evt.league  {--c:#5a4fcf}
+  .evt.juniors {--c:#f0a423}
+  .evt.event   {--c:#25c3d6}
+  .evt.social  {--c:#e05b9b}
+
+  /* Headliner strip */
+  .headliner{padding:22px 26px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-bottom:22px}
+  .headliner__date{display:flex;flex-direction:column;align-items:center;background:color-mix(in srgb,var(--c) 18%,#fff);border-radius:10px;padding:10px 14px;color:var(--c-deep);min-width:76px}
+  .headliner__date .m{font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:1.4px;text-transform:uppercase;line-height:1}
+  .headliner__date .d{font-family:var(--font-display);font-weight:700;font-size:2rem;line-height:1;margin-top:3px}
+  .headliner__meta .kick{font-family:var(--font-display);font-weight:600;font-size:.7rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--sun);background:var(--navy-deep);padding:3px 9px;border-radius:3px;display:inline-block;margin-bottom:6px}
+  .headliner__meta h2{font-size:clamp(1.3rem,2.4vw,1.8rem);text-transform:uppercase;color:var(--ink)}
+  .headliner__meta p{color:var(--muted);margin-top:4px;font-size:.92rem}
+  .headliner .btn{align-self:center}
+
+  /* Feed source note */
+  .srcnote{border:1px dashed rgba(255,255,255,.3);border-radius:8px;padding:18px 22px;margin-top:22px;
+    color:rgba(233,243,246,.85);font-size:.9rem;line-height:1.55}
+  .srcnote strong{color:var(--sun);font-family:var(--font-display);letter-spacing:1px;text-transform:uppercase;font-weight:700;font-size:.74rem}
+  .srcnote code{background:rgba(0,0,0,.35);padding:1px 7px;border-radius:3px;font-family:ui-monospace,monospace;font-size:.85em;color:#fff}
+
+  @media (max-width:1100px){
+    .week{grid-template-columns:repeat(2,1fr)}
+    .day{min-height:220px}
+    .headliner{grid-template-columns:auto 1fr;gap:16px}
+    .headliner .btn{grid-column:1 / -1;justify-self:start}
+  }
+  @media (max-width:560px){
+    .week{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body class="page-thisweek">
+
+<!-- ticker -->
+<div class="ticker" role="region" aria-label="Latest news and deals">
+  <a class="ticker__brand" href="index.html" aria-label="ATX Beach home"><img src="images/photos/logo-white.png" alt="ATX Beach"></a>
+  <span class="ticker__flag" aria-hidden="true">News &amp; Deals</span>
+  <div class="ticker__viewport"><div class="ticker__track">
+    <div class="ticker__group">
+      <span class="ticker__item"><b>NEW</b> Summer memberships are open — train year-round on 8 pro courts</span>
+      <span class="ticker__item">🏐 Coed 4s &amp; 6s leagues forming now — grab your team's spot</span>
+      <span class="ticker__item">🎉 Book the whole venue — corporate &amp; private events, 8 courts + full bar</span>
+      <span class="ticker__item">☀️ Open play daily — check in at the Turtle Shack</span>
+      <span class="ticker__item"><b>DEAL</b> New-player clinic — first session on us</span>
+      <span class="ticker__item">🧒 ATX Juniors summer camps — spots filling fast</span>
+      <span class="ticker__item">🍹 Turtle Shack: full bar, 7 TVs, cold drinks &amp; concessions</span>
+    </div>
+    <div class="ticker__group" aria-hidden="true">
+      <span class="ticker__item"><b>NEW</b> Summer memberships are open — train year-round on 8 pro courts</span>
+      <span class="ticker__item">🏐 Coed 4s &amp; 6s leagues forming now — grab your team's spot</span>
+      <span class="ticker__item">🎉 Book the whole venue — corporate &amp; private events, 8 courts + full bar</span>
+      <span class="ticker__item">☀️ Open play daily — check in at the Turtle Shack</span>
+      <span class="ticker__item"><b>DEAL</b> New-player clinic — first session on us</span>
+      <span class="ticker__item">🧒 ATX Juniors summer camps — spots filling fast</span>
+      <span class="ticker__item">🍹 Turtle Shack: full bar, 7 TVs, cold drinks &amp; concessions</span>
+    </div>
+  </div></div>
+  <a class="ticker__cta" href="book.html">Book a Court</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+</div>
+
+<nav class="menu" id="site-menu" aria-label="Site menu" hidden>
+  <a href="index.html">Home</a>
+  <a href="thisweek.html" aria-current="page">This Week</a>
+  <a href="play.html">Play</a>
+  <a href="train.html">Train</a>
+  <a href="juniors.html">ATX Juniors</a>
+  <a href="leagues.html">Leagues</a>
+  <a href="events.html">Host Events</a>
+  <a href="sponsors.html">Sponsors</a>
+  <a href="insights.html">Insights</a>
+  <a class="menu__cta" href="book.html">Book a Court</a>
+</nav>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('site-menu');
+  if(!b||!m)return;
+  function set(open){m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false')}
+  b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+  document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+})();
+</script>
+
+<main>
+  <!-- court-style hero -->
+  <header class="phero" style="background-image:url(images/photos/venue-9471.jpg)">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; This Week</div>
+      <span class="eyebrow">This Week on the Sand</span>
+      <h1>Your week at ATX Beach.</h1>
+      <p>Open play, clinics, leagues, tournaments, and events — at a glance. Updated every Monday. Save the flyer to your phone.</p>
+      <div class="actions">
+        <a href="#week" class="btn btn-accent">See the Week</a>
+        <a href="book.html" class="btn btn-ghost">Book a Court</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- headliner of the week -->
+  <section class="panel"><div class="wrap">
+    <div class="panel-head">
+      <span class="eyebrow">Event of the Week</span>
+      <h2>Saturday Doubles &amp; DJ night</h2>
+      <p>One headliner event, then the daily flyer below.</p>
+    </div>
+
+    <div class="sand headliner">
+      <div class="headliner__date"><span class="m">Sat</span><span class="d">21</span></div>
+      <div class="headliner__meta">
+        <span class="kick">Headliner</span>
+        <h2>Saturday Doubles Tournament + Live DJ</h2>
+        <p>Check-in 8a · Play 9a · AA / A / BB / B divisions · cash &amp; prizes · DJ + food trucks from 6p.</p>
+      </div>
+      <a class="btn btn-accent" href="events.html#tournaments">Register</a>
+    </div>
+
+    <!-- week grid -->
+    <div class="panel-head" style="margin-top:34px" id="week">
+      <span class="eyebrow">The Week Ahead</span>
+      <h2>Mon &mdash; Sun</h2>
+      <p>Sample week shown; this view will auto-refresh from the feed we connect (options captured in <code style="font-size:.86em">notes/thisweek-feed-options.md</code>).</p>
+    </div>
+
+    <div class="week">
+
+      <div class="sand day">
+        <div class="day__head"><span class="day__dow">Mon</span><span class="day__date">16</span></div>
+        <a class="evt play" href="play.html"><span class="t">7:00&ndash;9:00p</span><span class="n">Monday Night Mixer — Open Play</span></a>
+        <a class="evt train" href="train.html"><span class="t">6:00&ndash;7:00p</span><span class="n">Women's Doubles Clinic</span></a>
+      </div>
+
+      <div class="sand day">
+        <div class="day__head"><span class="day__dow">Tue</span><span class="day__date">17</span></div>
+        <a class="evt train" href="train.html"><span class="t">6:00&ndash;7:00p</span><span class="n">Adult Clinic — Beginner</span></a>
+        <a class="evt train" href="train.html"><span class="t">7:00&ndash;8:00p</span><span class="n">Adult Clinic — Advanced</span></a>
+      </div>
+
+      <div class="sand day today">
+        <span class="day__badge">Today</span>
+        <div class="day__head"><span class="day__dow">Wed</span><span class="day__date">18</span></div>
+        <a class="evt juniors" href="juniors.html"><span class="t">4:30&ndash;5:30p</span><span class="n">Juniors Spring Clinic</span></a>
+        <a class="evt league" href="leagues.html"><span class="t">6:30&ndash;10:00p</span><span class="n">Coed 4s League — Week 3</span></a>
+      </div>
+
+      <div class="sand day">
+        <div class="day__head"><span class="day__dow">Thu</span><span class="day__date">19</span></div>
+        <a class="evt train" href="train.html"><span class="t">6:00&ndash;7:00p</span><span class="n">Men's Doubles Clinic</span></a>
+        <a class="evt play" href="play.html"><span class="t">7:00&ndash;9:00p</span><span class="n">Open Play — All Levels</span></a>
+      </div>
+
+      <div class="sand day">
+        <div class="day__head"><span class="day__dow">Fri</span><span class="day__date">20</span></div>
+        <a class="evt social" href="index.html"><span class="t">6:00&ndash;10:00p</span><span class="n">Friday Fiesta — Open Play + Food Truck</span></a>
+        <a class="evt social" href="index.html"><span class="t">6:00&ndash;8:00p</span><span class="n">Turtle Shack Happy Hour</span></a>
+      </div>
+
+      <div class="sand day">
+        <div class="day__head"><span class="day__dow">Sat</span><span class="day__date">21</span></div>
+        <a class="evt event" href="events.html#tournaments"><span class="t">8:00a Check-in</span><span class="n">Saturday Doubles — All Divisions</span></a>
+        <a class="evt juniors" href="juniors.html"><span class="t">10:00a&ndash;12:00p</span><span class="n">Juniors AM Camp</span></a>
+        <a class="evt social" href="index.html"><span class="t">6:00&ndash;9:00p</span><span class="n">Live DJ at Turtle Shack</span></a>
+      </div>
+
+      <div class="sand day">
+        <div class="day__head"><span class="day__dow">Sun</span><span class="day__date">22</span></div>
+        <a class="evt play" href="play.html"><span class="t">10:00a&ndash;2:00p</span><span class="n">Sunday Brunch + Open Play</span></a>
+        <a class="evt event" href="events.html"><span class="t">2:00&ndash;6:00p</span><span class="n">Reverse Coed 4s — Just-Show-Up</span></a>
+      </div>
+
+    </div>
+
+    <div class="srcnote">
+      <strong>Placeholder — feed TBD</strong>
+      <p style="margin-top:6px">
+        This page is hand-authored for now. Target: auto-populate from a single feed source (Google Calendar, a weekly JSON file, Instagram, Mailchimp archive, or the WP site's events). Options &amp; trade-offs captured in <code>atxbeach_v5/notes/thisweek-feed-options.md</code>.
+      </p>
+    </div>
+  </div></div></section>
+
+  <!-- subscribe CTA -->
+  <section class="panel"><div class="wrap">
+    <div class="cta">
+      <h2>Get the week in your inbox</h2>
+      <p>Every Monday, the week ahead — events, clinics, league nights, and headliners. One short email, straight from the sand.</p>
+      <div class="actions">
+        <a href="#" class="btn btn-accent">Subscribe (link TBD)</a>
+        <a href="events.html" class="btn btn-ghost">See All Events</a>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="venue">
+  <span class="venue__pitch"><b>8 lit pro courts</b> · white sand · full bar · leagues &amp; tournaments</span>
+  <span class="venue__meta">
+    <span>Open daily 7a–11p</span><span class="dot">·</span>
+    <a href="tel:+15128789459">(512) 878-9459</a><span class="dot">·</span>
+    <a href="https://maps.google.com/?q=11000+Middle+Fiskville+Road+Bldg+E+Austin+TX+78753" target="_blank" rel="noopener">11000 Middle Fiskville Rd, Austin</a><span class="dot">·</span>
+    <span class="venue__social">
+      <a href="https://www.instagram.com/atxbeach/" target="_blank" rel="noopener" aria-label="ATX Beach on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61553887867812" target="_blank" rel="noopener" aria-label="ATX Beach on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+    </span>
+  </span>
+</footer>
+
+<a class="waiver-fab" href="https://www.yourcourts.com/yourcourts/security/register/2892776" target="_blank" rel="noopener" aria-label="Sign your waiver">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  Sign Waiver
+</a>
+
+</body>
+</html>
