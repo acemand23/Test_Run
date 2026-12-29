@@ -311,3 +311,10 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.05}
   .articles{grid-template-columns:1fr}
   .sponsor-card{flex-direction:column;text-align:center}
 }
+
+/* sponsor artwork (logo tiles, badge, aside photo) */
+.partner__logo--img{background:#fff;border-style:solid}
+.partner__logo img{max-height:54px;max-width:86%;display:block}
+.sponsor-card__badge img{width:100%;height:100%;border-radius:50%;object-fit:contain;display:block}
+.aside__photo{display:block;width:100%;border-radius:8px;margin-bottom:14px}
+.longform a{color:var(--c-deep);font-weight:600;text-decoration:underline}
